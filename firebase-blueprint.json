@@ -1,0 +1,627 @@
+{
+  "entities": {
+    "Exam": {
+      "title": "Exam",
+      "description": "A 30-question Math exam created by a teacher for an approved grade and lesson.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "gradeId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gradeTitle": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "unitTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "lessonId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "roomCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "questions": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "teacherId",
+        "teacherName",
+        "gradeId",
+        "gradeTitle",
+        "unitTitle",
+        "lessonId",
+        "lessonTitle",
+        "title",
+        "roomCode",
+        "isActive",
+        "totalQuestions",
+        "questions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamCode": {
+      "title": "ExamCode",
+      "description": "Public lookup record mapping a short room code to an active exam ID.",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "examId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "gradeTitle": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "lessonTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "roomCode",
+        "examId",
+        "teacherId",
+        "title",
+        "gradeTitle",
+        "lessonTitle",
+        "isActive",
+        "createdAt"
+      ]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "A student submission and graded score for a published exam.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "score": {
+          "type": "number"
+        },
+        "maxScore": {
+          "type": "integer"
+        },
+        "percentage": {
+          "type": "integer"
+        },
+        "choiceCorrect": {
+          "type": "integer"
+        },
+        "completeCorrect": {
+          "type": "integer"
+        },
+        "answerCorrect": {
+          "type": "integer"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "answers": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "examId",
+        "studentName",
+        "score",
+        "maxScore",
+        "percentage",
+        "choiceCorrect",
+        "completeCorrect",
+        "answerCorrect",
+        "durationSeconds",
+        "answers",
+        "createdAt"
+      ]
+    },
+    "Textbook": {
+      "title": "Textbook",
+      "description": "Admin-uploaded PDF textbook metadata, private storage path, checksum, and full-book processing progress.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gradeId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gradeTitle": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "gradeEnglish": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "term": {
+          "type": "integer"
+        },
+        "academicYear": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "bookTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "originalFilename": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "fileSizeBytes": {
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "totalPages": {
+          "type": "integer"
+        },
+        "processingStatus": {
+          "type": "string",
+          "enum": ["pending", "uploaded", "uploading", "processing", "paused_quota", "completed", "failed"]
+        },
+        "processingId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "currentPage": {
+          "type": "integer"
+        },
+        "currentSection": {
+          "type": "integer"
+        },
+        "totalSections": {
+          "type": "integer"
+        },
+        "completedSections": {
+          "type": "integer"
+        },
+        "failedSections": {
+          "type": "array"
+        },
+        "lastCheckpoint": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "retryAfterIso": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "requestsUsed": {
+          "type": "integer"
+        },
+        "totalChunks": {
+          "type": "integer"
+        },
+        "completedChunks": {
+          "type": "integer"
+        },
+        "currentPageRange": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lastError": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "totalLessonsCount": {
+          "type": "integer"
+        },
+        "approvedLessonsCount": {
+          "type": "integer"
+        },
+        "pendingLessonsCount": {
+          "type": "integer"
+        },
+        "rejectedLessonsCount": {
+          "type": "integer"
+        },
+        "lastProcessedAtIso": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "uploadedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "uploadedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "gradeId",
+        "gradeTitle",
+        "gradeEnglish",
+        "term",
+        "academicYear",
+        "subject",
+        "bookTitle",
+        "originalFilename",
+        "storagePath",
+        "fileSizeBytes",
+        "sha256",
+        "totalPages",
+        "processingStatus",
+        "totalChunks",
+        "completedChunks",
+        "currentPageRange",
+        "lastError",
+        "totalLessonsCount",
+        "approvedLessonsCount",
+        "pendingLessonsCount",
+        "rejectedLessonsCount",
+        "lastProcessedAtIso",
+        "uploadedByUid",
+        "uploadedAt",
+        "updatedAt"
+      ]
+    },
+    "TextbookLesson": {
+      "title": "TextbookLesson",
+      "description": "An extracted unit/lesson entry from an uploaded PDF textbook awaiting Admin review or approved/rejected.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gradeId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gradeTitle": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "gradeEnglish": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "term": {
+          "type": "integer"
+        },
+        "academicYear": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "unitOrder": {
+          "type": "integer"
+        },
+        "unitTitle": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "unitTitleAr": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "chapterTitle": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "lessonOrder": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "titleAr": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "pageRange": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "objectives": {
+          "type": "array"
+        },
+        "mathematicalConcepts": {
+          "type": "array"
+        },
+        "contentSummary": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "approvalStatus": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "sourcePageStart": {
+          "type": "integer"
+        },
+        "sourcePageEnd": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "bookId",
+        "gradeId",
+        "gradeTitle",
+        "gradeEnglish",
+        "term",
+        "academicYear",
+        "subject",
+        "unitOrder",
+        "unitTitle",
+        "unitTitleAr",
+        "chapterTitle",
+        "lessonOrder",
+        "title",
+        "titleAr",
+        "pageRange",
+        "objectives",
+        "mathematicalConcepts",
+        "contentSummary",
+        "approvalStatus",
+        "sourcePageStart",
+        "sourcePageEnd",
+        "updatedAt"
+      ]
+    },
+    "ApprovedLesson": {
+      "title": "ApprovedLesson",
+      "description": "Approved lesson published by the Administrator for teacher curriculum selection and exam generation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gradeId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gradeTitle": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "gradeEnglish": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "term": {
+          "type": "integer"
+        },
+        "academicYear": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "unitOrder": {
+          "type": "integer"
+        },
+        "unitTitle": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "unitTitleAr": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "chapterTitle": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "lessonOrder": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "titleAr": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "pageRange": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "objectives": {
+          "type": "array"
+        },
+        "mathematicalConcepts": {
+          "type": "array"
+        },
+        "contentSummary": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "approvalStatus": {
+          "type": "string",
+          "enum": ["approved"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "bookId",
+        "gradeId",
+        "gradeTitle",
+        "gradeEnglish",
+        "term",
+        "academicYear",
+        "subject",
+        "unitOrder",
+        "unitTitle",
+        "unitTitleAr",
+        "chapterTitle",
+        "lessonOrder",
+        "title",
+        "titleAr",
+        "pageRange",
+        "objectives",
+        "mathematicalConcepts",
+        "contentSummary",
+        "approvalStatus",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Teacher-created 30-question Math exams."
+    },
+    "/examCodes/{roomCode}": {
+      "schema": { "$ref": "#/entities/ExamCode" },
+      "description": "Lookup index from short student room code to exam ID."
+    },
+    "/exams/{examId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Student exam submissions and graded results for a specific exam."
+    },
+    "/textbooks/{bookId}": {
+      "schema": { "$ref": "#/entities/Textbook" },
+      "description": "Admin-only PDF textbook registry, private storage metadata, and processing status."
+    },
+    "/textbooks/{bookId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/TextbookLesson" },
+      "description": "Admin-only extracted curriculum lessons awaiting review, editing, approval, or rejection."
+    },
+    "/approvedLessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/ApprovedLesson" },
+      "description": "Approved Math lessons published for teachers to generate examinations."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Kids Center Math",
+  "description": "منصة تعليمية متكاملة لمعلمي وطلاب الماث من الصف الأول الابتدائي حتى الثاني الإعدادي لتوليد اختبارات من 30 سؤالاً وإرسالها للطلاب ومتابعة النتائج فوراً.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
